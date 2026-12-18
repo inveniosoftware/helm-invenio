@@ -296,6 +296,10 @@ nginx:
     capabilities:
       drop:
         - ALL
+  ## @param nginx.mountSharedVolume Enable mounting the shared volume into Nginx as read-only.
+  ##
+  mountSharedVolume: false
+
 ## @section Web
 ##
 web:
