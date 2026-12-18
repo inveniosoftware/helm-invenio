@@ -269,6 +269,7 @@ helm template test charts/invenio \
 | `nginx.securityContext`                          | SecurityContext for the nginx container                                             |                                    |
 | `nginx.securityContext.allowPrivilegeEscalation` | Set container's Security Context allowPrivilegeEscalation                           | `false`                            |
 | `nginx.securityContext.capabilities.drop`        | List of capabilities to be dropped                                                  | `["ALL"]`                          |
+| `nginx.mountSharedVolume`                        | Enable mounting the shared volume into Nginx as read-only.                          | `false`                            |
 
 ### Web
 

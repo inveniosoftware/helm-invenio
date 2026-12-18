@@ -175,6 +175,14 @@ spec:
         - name: nginx-invenio-assets
           mountPath: "{{ .Values.nginx.assets.location }}"
           readOnly: true
+        {{- if .Values.nginx.mountSharedVolume }}
+        - name: shared-volume
+          mountPath: /opt/invenio/var/instance/data
+          readOnly: true
+          {{- if .Values.persistence.useSubPath }}
+          subPath: data
+          {{- end }}
+        {{- end }}
         readinessProbe:
           httpGet:
             path: /ping
